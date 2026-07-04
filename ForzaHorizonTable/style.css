@@ -1,0 +1,218 @@
+/* Grundeinstellungen für die ganze Seite */
+body {
+  background-color: #0d0d0d;
+  background-image: linear-gradient(rgba(176, 176, 176, 0.9), rgb(86, 86, 86)),
+                     url("bilder/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #f5f0e6;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation */
+nav {
+  background-color: #252525;
+  padding: 15px;
+  display: flex;                                                /*trick damit navigations leiste nebeneinander steht*/
+  gap: 20px;
+  border-bottom: 2px solid #c8102e;                                         /*strich unter nav*/
+}
+
+nav a {
+  color: #f5f0e6;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #eb3484;                                           /*ändert farbe wenn die maus darüber hovert*/
+}
+
+/* Hauptinhalt */
+main {
+  padding: 20px;
+}
+
+h1 {
+  color: #eb3484;
+}
+
+
+/*BILDER*/
+table img {
+  width: 120px;
+  height: auto;
+}
+
+/*tabelle*/
+table {
+  width: 100%;
+  /*border-collapse: collapse;*/
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #333;
+}
+
+thead {
+  background-color: #1a1a1a;
+  color: #c8102e;
+}
+
+tbody tr {
+  background-color: #5e829ab9;
+}
+
+tbody tr:hover {
+  background-color: #5e829a;
+}
+
+tbody tr:nth-child(even) {                  /*jede zweite zeile ist anders farbig*/
+  background-color: #988e73b9;
+}
+
+tbody tr:nth-child(even):hover {                 
+  background-color: #706546;
+}
+
+
+
+.bestzeit {                                 /*fügt glanz effekt für bestzeit hinzu*/
+  background-color: #d4af37;
+  color: #0d0d0d;
+  font-weight: bold;
+  position: relative;                               /*damit sich die animation richtig ausrichtet */
+  overflow: hidden;                                 /*schneidet alles über dem kästchen ab*/
+}
+
+.bestzeit td {
+  position: relative;
+  overflow: hidden;
+}
+
+.bestzeit td::after {
+  content: "";                                  /*quasi ein neues html objekt, sonst wird nichts erzeugt*/
+  position: absolute;                               
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;                                                     /*start position, ausserhalb des kästchens*/
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: glanz 4s infinite;                                     /*3sec lang und unendlich oft */
+}
+
+@keyframes glanz {                                                  /*beschreibt dass die animation links startet und bis rehts geht, brwoser rechnet den rest*/
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+tbody tr.bestzeit:nth-child(even) {
+  background-color: #d4af37;
+}
+
+
+
+
+/*Bilder galerie */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.galerie img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.galerie img:hover {
+  transform: scale(1.05);
+}
+
+/*Lightbox*/
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.lightbox.aktiv {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+
+
+/*welcome page design*/
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero p {
+  color: #242424;
+  opacity: 0.8;
+}
+
+.karten {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.karte {
+  background-color: #5e829a;
+  border: 3px solid #333;
+  border-radius: 10px;
+  padding: 25px;
+  text-decoration: none;                                                /*versteckt unterstriche*/
+  color: #f5f0e6;
+  transition: transform 0.2s ease, border-color 0.2s ease;              /*sanfte bewgumgen und farb änderungen*/
+}
+
+.karte:hover {
+  transform: translateY(-5px);                                              /*verschiebung nach oben*/
+  border-color: #eb3484;
+}
+
+.karte h2 {
+  color: #242424;
+  margin-top: 0;
+}
+
+.karte p {
+  opacity: 0.8;
+  margin-bottom: 0;
+}
